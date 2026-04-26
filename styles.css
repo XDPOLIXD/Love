@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Fondo degradado romántico */
+    background: linear-gradient(160deg, #2d0a1e 0%, #5c1a35 40%, #8b2a50 70%, #c45070 100%);
+    overflow: hidden;
+}
+
+/* Canvas de corazones: fijo detrás de todo */
+#heartsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Todo el contenido encima del canvas */
+.lc-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1rem 1.5rem;
+    min-height: 500px;
+}
+
+.lc-scene {
+    position: relative;
+    width: 320px;
+    height: 420px;
+}
+
+/* --- Papel / Carta --- */
+#lcPaper {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    width: 280px;
+    height: 210px;
+    background: #fffaf9;
+    border: 0.5px solid #F4C0D1;
+    border-radius: 3px;
+    padding: 1.25rem 1.5rem;
+    z-index: 1;
+    pointer-events: none;
+    /* Sombra suave para que se vea sobre el fondo oscuro */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.saludo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #D4537E;
+    margin-bottom: 10px;
+}
+
+#lcBody {
+    font-family: Georgia, serif;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #444;
+    outline: none;
+    min-height: 72px;
+    cursor: text;
+
+    max-height: 120px;
+    /* 🔥 nuevo */
+    overflow-y: auto;
+    /* 🔥 nuevo */
+}
+
+.firma {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 12.5px;
+    color: #D4537E;
+    margin-top: 12px;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+/* --- Sobre --- */
+#lcEnvGroup {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 320px;
+    height: 220px;
+    z-index: 2;
+    cursor: pointer;
+    /* Sombra para el sobre */
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+}
+
+.lc-env-body {
+    position: absolute;
+    inset: 0;
+    background: #FBEAF0;
+    border: 0.5px solid #F4C0D1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.lc-fold-l {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-bottom: 110px solid #F4C0D1;
+    border-right: 160px solid transparent;
+}
+
+.lc-fold-r {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-bottom: 110px solid #F4C0D1;
+    border-left: 160px solid transparent;
+}
+
+/* --- Solapa / Flap --- */
+#lcFlap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 128px;
+    z-index: 3;
+    transform-origin: 50% 0%;
+}
+
+.lc-flap-shape {
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 128px solid #D4537E;
+}
+
+.lc-seal {
+    position: absolute;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* --- Hint --- */
+.lc-hint {
+    margin-top: 1.25rem;
+    font-size: 13px;
+    color: rgba(255, 200, 215, 0.85);
+    font-family: Georgia, serif;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    transition: opacity 0.3s ease;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
